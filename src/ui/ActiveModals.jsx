@@ -3,22 +3,43 @@ import { useEffect } from "react";
 import { useInteraction } from "../interactions/InteractionContext";
 import TerminalModal from "./TerminalModal";
 import FolderModal from "./FolderModal";
+import ProjectDetailModal from "./ProjectDetailModal";
 import TimelineModal from "./TimelineModal";
 import BooksModal from "./BooksModal";
 import PhoneModal from "./PhoneModal";
 
 export default function ActiveModals() {
-    const { activePanel, activeCategory, closePanel } = useInteraction();
+    const { activePanel, activeCategory, closePanel, projectDetailOpen, selectedProject, closeProjectDetail } =
+        useInteraction();
 
-    // Every modal advertises "Press ESC"; handle it once here.
+    // Hierarchical Escape: a project detail view closes first, the active
+    // panel second. Clicking the backdrop of the detail view closes it too.
     useEffect(() => {
-        if (!activePanel) return;
         const onKeyDown = (e) => {
-            if (e.key === "Escape") closePanel();
+            if (e.key !== "Escape") return;
+            if (projectDetailOpen) {
+                closeProjectDetail();
+                return;
+            }
+            if (!activePanel) return;
+            closePanel();
         };
         window.addEventListener("keydown", onKeyDown);
         return () => window.removeEventListener("keydown", onKeyDown);
-    }, [activePanel, closePanel]);
+    }, [activePanel, closePanel, projectDetailOpen, closeProjectDetail]);
+
+    // The detail view is independent of activePanel: the Projects drawer
+    // stays open behind it, so the user can open another file after closing.
+    if (projectDetailOpen && selectedProject) {
+        return (
+            <div
+                className="fixed inset-0 z-[9999] pointer-events-auto flex items-center justify-center"
+                onClick={closeProjectDetail}
+            >
+                <ProjectDetailModal project={selectedProject} onClose={closeProjectDetail} />
+            </div>
+        );
+    }
 
     if (!activePanel) return null;
 

@@ -9,6 +9,7 @@ export function InteractionProvider({ children }) {
     const [selectedProject, setSelectedProject] = useState(null);
     const [lampOn, setLampOn] = useState(true);
     const [focusedTarget, setFocusedTarget] = useState("room"); // 'room' | 'monitor'
+    const [projectDetailOpen, setProjectDetailOpenState] = useState(false);
 
     const openPanel = useCallback((panel, category = null, project = null) => {
         setActivePanelState(panel);
@@ -35,6 +36,15 @@ export function InteractionProvider({ children }) {
         setLampOn((prev) => !prev);
     }, []);
 
+    const openProjectDetail = useCallback((project) => {
+        setSelectedProject(project);
+        setProjectDetailOpenState(true);
+    }, []);
+
+    const closeProjectDetail = useCallback(() => {
+        setProjectDetailOpenState(false);
+    }, []);
+
     const value = {
         activePanel,
         activeCategory,
@@ -47,6 +57,9 @@ export function InteractionProvider({ children }) {
         setActiveCategory,
         setSelectedProject,
         toggleLamp,
+        projectDetailOpen,
+        openProjectDetail,
+        closeProjectDetail,
     };
 
     return (

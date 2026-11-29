@@ -1,22 +1,26 @@
-/* index.css */
+/* index.css — 3D workspace styles.
+   Loaded only by src/explore/WorkspaceRoute.jsx, so nothing here can leak into
+   the classic routes. The viewport lock is scoped to body.explore-mode. */
+
 @import "tailwindcss";
 
-html,
-body,
-#root {
+body.explore-mode {
   width: 100vw;
   height: 100vh;
   margin: 0;
   padding: 0;
   overflow: hidden;
   background: #09080e;
-}
-
-body {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-* {
+body.explore-mode #root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+body.explore-mode * {
   box-sizing: border-box;
 }
 

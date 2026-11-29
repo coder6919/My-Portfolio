@@ -87,6 +87,40 @@ export function drawerLabel(text, accent) {
     }, TEXT);
 }
 
+// ---------------------------------------------------------------- project file labels
+
+/** Greedy word wrap to `maxChars` per line (pixel-font glyph width), capped at 2 lines. */
+function wrapText(text, maxChars = 12) {
+    const lines = [];
+    let cur = "";
+    for (const word of String(text || "").split(/\s+/).filter(Boolean)) {
+        let w = word;
+        while (w.length > maxChars) {
+            if (cur) { lines.push(cur); cur = ""; }
+            lines.push(w.slice(0, maxChars));
+            w = w.slice(maxChars);
+        }
+        if (cur && cur.length + 1 + w.length > maxChars) { lines.push(cur); cur = ""; }
+        cur = cur ? cur + " " + w : w;
+    }
+    if (cur) lines.push(cur);
+    return lines.slice(0, 2);
+}
+
+/** Small label plate: two wrapped lines of the project name on a warm border. */
+export function projectLabelTexture(text, key) {
+    const lines = wrapText(text);
+    return buildTexture(`file-label-${key}`, 64, 22, (px) => {
+        px(0, 0, "#16120c", 64, 22);
+        px(0, 0, "#9a7d4e", 64, 1);
+        px(0, 0, "#9a7d4e", 1, 22);
+        px(0, 21, "#1a140e", 64, 1);
+        px(63, 0, "#1a140e", 1, 22);
+        drawText(px, lines[0] || "", 5, 2, "#eadfc4");
+        if (lines[1]) drawText(px, lines[1], 5, 12, "#eadfc4");
+    }, TEXT);
+}
+
 // ---------------------------------------------------------------- calendar
 
 /** October 2026 page; today (the 10th) circled. */
