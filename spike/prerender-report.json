@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-11-27T08:59:33.999Z",
+  "origin": "https://portfolio.example",
+  "pages": 11,
+  "written": [
+    "index.html",
+    "work/index.html",
+    "contact/index.html",
+    "explore/index.html",
+    "projects/rag-support-agent/index.html",
+    "projects/fraud-ring-detection/index.html",
+    "projects/video-streaming/index.html",
+    "projects/patient-mgmt/index.html",
+    "projects/ai-lifesaver/index.html",
+    "projects/movieflix/index.html"
+  ],
+  "entry": "/assets/app-CWd51Sea.js",
+  "cssBytes": 6976,
+  "threeChunks": [
+    "assets\\mount-BtVr13Dj.js"
+  ],
+  "classicReachableFiles": [
+    "assets\\app-CWd51Sea.js"
+  ],
+  "threeLeakedIntoClassic": [],
+  "metadata": [
+    {
+      "path": "/",
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "markup": true,
+      "noThree": true,
+      "inlineRoute": true
+    },
+    {
+      "path": "/work",
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "markup": true,
+      "noThree": true,
+      "inlineRoute": true
+    },
+    {
+      "path": "/contact",
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "markup": true,
+      "noThree": true,
+      "inlineRoute": true
+    },
+    {
+      "path": "/projects/rag-support-agent",
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "markup": true,
+      "noThree": true,
+      "inlineRoute": true
+    },
+    {
+      "path": "/projects/fraud-ring-detection",
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "markup": true,
+      "noThree": true,
+      "inlineRoute": true
+    },
+    {
+      "path": "/projects/video-streaming",
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "markup": true,
+      "noThree": true,
+      "inlineRoute": true
+    },
+    {
+      "path": "/projects/patient-mgmt",
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "markup": true,
+      "noThree": true,
+      "inlineRoute": true
+    },
+    {
+      "path": "/projects/ai-lifesaver",
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "markup": true,
+      "noThree": true,
+      "inlineRoute": true
+    },
+    {
+      "path": "/projects/movieflix",
+      "title": true,
+      "description": true,
+      "canonical": true,
+      "markup": true,
+      "noThree": true,
+      "inlineRoute": true
+    }
+  ],
+  "explore": {
+    "hasSkeleton": true,
+    "hasBootStatus": true,
+    "hasDarkTheme": true,
+    "scriptCount": 2
+  },
+  "notFound": true
+}

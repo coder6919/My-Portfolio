@@ -1,0 +1,26 @@
+{
+  "spike/client.jsx": {
+    "file": "assets/app-CWd51Sea.js",
+    "name": "app",
+    "src": "spike/client.jsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "spike/explore/mount.jsx"
+    ],
+    "css": [
+      "assets/app-Qrm1qHJR.css"
+    ]
+  },
+  "spike/explore/mount.jsx": {
+    "file": "assets/mount-BtVr13Dj.js",
+    "name": "mount",
+    "src": "spike/explore/mount.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "spike/client.jsx"
+    ],
+    "css": [
+      "assets/mount-Ck6vg1_n.css"
+    ]
+  }
+}
