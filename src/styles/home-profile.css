@@ -1,0 +1,160 @@
+.home-about {
+  display: grid;
+  grid-template-areas: "portrait heading" "portrait bio" "portrait education";
+  grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+  grid-template-rows: auto auto 1fr;
+  align-items: start;
+  gap: 20px clamp(28px, 6vw, 88px);
+  padding-bottom: clamp(56px, 8vw, 112px);
+}
+
+.home-about__heading {
+  grid-area: heading;
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+}
+
+.home-about h2 {
+  max-width: 16ch;
+  margin-top: 14px;
+  font-size: clamp(2.55rem, 4.6vw, 4.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.047em;
+}
+
+.home-about__portrait {
+  grid-area: portrait;
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--soot);
+}
+
+.home-about__bio {
+  grid-area: bio;
+  max-width: 52ch;
+  color: var(--home-soft);
+}
+
+.home-about__bio p + p {
+  margin-top: 12px;
+}
+
+.home-about__education {
+  grid-area: education;
+  max-width: 52ch;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  color: var(--home-soft);
+}
+
+.home .home-about__degree {
+  margin-top: 6px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.home-about__education p.home-label {
+  margin-top: 6px;
+}
+
+.home-experience,
+.home-knowledge {
+  padding-bottom: clamp(54px, 7vw, 100px);
+}
+
+.home-experience h2,
+.home-knowledge h2 {
+  margin-bottom: clamp(18px, 3vw, 32px);
+  font-size: clamp(2.15rem, 4.45vw, 4.1rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.home-experience__timeline,
+.home-knowledge__credentials {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-experience__timeline,
+.home-knowledge__skills,
+.home-knowledge__credentials {
+  border-top: 1px solid var(--rule);
+}
+
+.home-experience__entry {
+  display: grid;
+  grid-template-columns: minmax(0, 0.52fr) minmax(0, 1.48fr);
+  gap: 12px clamp(24px, 5vw, 72px);
+  padding-block: clamp(20px, 3vw, 38px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.home-experience__period {
+  color: var(--home-soft);
+  font-size: 0.875rem;
+}
+
+.home-experience__details h3 {
+  font-size: clamp(1.55rem, 2.7vw, 2.55rem);
+  line-height: 1.08;
+}
+
+.home-experience__role {
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.home-experience__details ul {
+  max-width: 65ch;
+  margin: 12px 0 0;
+  padding-inline-start: 20px;
+  color: var(--home-soft);
+}
+
+.home-experience__details li + li {
+  margin-top: 4px;
+}
+
+.home-knowledge {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+  align-items: start;
+  gap: clamp(36px, 6vw, 96px);
+}
+
+.home-knowledge__skills > div,
+.home-knowledge__credentials > li {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.home-knowledge__skills dt {
+  font-weight: 500;
+}
+
+.home-knowledge__skills dd {
+  margin-top: 3px;
+  color: var(--home-soft);
+}
+
+@media (max-width: 740px) {
+  .home-about {
+    grid-template-areas: "heading" "portrait" "bio" "education";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .home-about__portrait {
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .home-knowledge,
+  .home-experience__entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

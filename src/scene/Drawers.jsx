@@ -3,6 +3,7 @@ import { useState, useRef, useMemo, useEffect } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { useInteraction } from "../interactions/InteractionContext";
+import FilesInDrawer from "./FilesInDrawer";
 import { PixelBox } from "./textures/PixelBox";
 import { getMaterials } from "./textures/materials";
 import { drawerLabel } from "./textures/textTextures";
@@ -111,6 +112,9 @@ function Drawers({ position = [2.35, 0, -0.37] }) {
                         <boxGeometry args={[1.1, 0.32, 1.0]} />
                         <meshStandardMaterial color="#2d1e1a" roughness={0.95} />
                     </mesh>
+
+                    {/* Physical project files inside the open Projects drawer */}
+                    {item.label === "Projects" && <FilesInDrawer />}
                 </group>
             ))}
         </group>

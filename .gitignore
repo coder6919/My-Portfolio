@@ -1,1 +1,4 @@
 node_modules
+spike/dist
+spike/.ssr
+spike/prerender-report.json

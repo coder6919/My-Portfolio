@@ -5,7 +5,11 @@ import { projectsData, skillsCategories, educationData } from "../data/portfolio
 export default function FolderModal({ category = "Projects", onClose }) {
     const [activeTab, setActiveTab] = useState(category);
 
-    const categories = ["Projects", "Skills", "Education", "Other"];
+    // Projects moved into the 3D drawer (FilesInDrawer in the room); this
+    // modal now covers Skills/Education/Other only.
+    if (category === "Projects") return null;
+
+    const categories = ["Skills", "Education", "Other"];
 
     return (
         <div style={{

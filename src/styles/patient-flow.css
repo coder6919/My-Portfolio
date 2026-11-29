@@ -1,0 +1,101 @@
+.patient-diagram {
+  --patient-sheet: #eee4d4;
+  container-type: inline-size;
+  margin: 0;
+}
+
+.patient-diagram__plate {
+  padding: clamp(16px, 3.5vw, 44px);
+  border: 1px solid var(--rule);
+  background: var(--patient-sheet);
+}
+
+.patient-diagram__heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--stone);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.patient-diagram__path {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  margin-top: clamp(16px, 4vw, 48px);
+}
+
+.patient-diagram__node {
+  display: grid;
+  align-content: center;
+  min-height: 50px;
+  padding: 8px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-weight: 500;
+  text-align: center;
+}
+
+.patient-diagram__edge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-height: 36px;
+  padding: 4px 4px 4px calc(50% + 10px);
+  color: var(--oxide);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.patient-diagram__edge::before {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-inline-start: 1px solid currentColor;
+  content: "";
+}
+
+.patient-diagram__edge--event::after {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateX(-3px) rotate(45deg);
+  content: "";
+}
+
+@container (min-width: 32rem) {
+  .patient-diagram__path {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr);
+    padding-block: 12px;
+  }
+
+  .patient-diagram__node {
+    min-height: 68px;
+  }
+
+  .patient-diagram__edge {
+    padding: 0 4px 34px;
+  }
+
+  .patient-diagram__edge::before {
+    inset: 50% 0 auto;
+    border-inline-start: 0;
+    border-top: 1px solid currentColor;
+  }
+
+  .patient-diagram__edge--event::after {
+    inset: 50% 2px auto auto;
+    transform: translateY(-3px) rotate(-45deg);
+  }
+}
